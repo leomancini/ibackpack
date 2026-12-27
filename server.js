@@ -270,13 +270,14 @@ app.post("/api/describe", async (req, res) => {
     startDescribe();
     started = true;
 
-    const model = "claude-haiku-4-5";
+    const model = "claude-haiku-5-5";
     const prompt =
       "You are a camera mounted on a backpack, looking out at the world. Describe what you see around you in one short sentence (around 15 words). Respond with plain prose only — no markdown, no headings, no hashtags, no bullet points, no leading punctuation.";
 
     const message = await anthropic.messages.create({
       model,
-      max_tokens: 120,
+      max_tokens: 250,
+      thinking: { type: "disabled" },
       messages: [
         {
           role: "user",
